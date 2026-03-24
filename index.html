@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kavya Sri — Java Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f8f7f4;
+    --surface: #ffffff;
+    --border: #e8e6e0;
+    --text: #1a1916;
+    --muted: #7a786f;
+    --accent: #2c4a3e;
+    --accent-light: #e8f0ed;
+    --accent-mid: #4a7c6b;
+    --tag-bg: #eef2f0;
+    --tag-text: #2c4a3e;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    font-size: 16px;
+    font-weight: 300;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    background: rgba(248,247,244,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    z-index: 100;
+    padding: 0 clamp(24px, 5vw, 80px);
+    height: 56px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .nav-links {
+    display: flex; gap: 32px; list-style: none;
+  }
+  .nav-links a {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  /* LAYOUT */
+  main { padding-top: 56px; }
+
+  section {
+    padding: clamp(64px, 8vw, 120px) clamp(24px, 5vw, 80px);
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent-mid);
+    margin-bottom: 12px;
+  }
+
+  /* HERO */
+  #hero {
+    min-height: calc(100vh - 56px);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 80px;
+    padding-top: clamp(80px, 12vw, 160px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hero-left {}
+
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    color: var(--accent-mid);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 28px; height: 1px;
+    background: var(--accent-mid);
+  }
+
+  h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(48px, 6vw, 86px);
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    color: var(--text);
+    margin-bottom: 28px;
+  }
+  h1 em {
+    font-style: italic;
+    color: var(--accent-mid);
+  }
+
+  .hero-desc {
+    font-size: 17px;
+    font-weight: 300;
+    color: var(--muted);
+    max-width: 420px;
+    line-height: 1.7;
+    margin-bottom: 36px;
+  }
+
+  .hero-cta {
+    display: flex; gap: 14px; align-items: center;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    padding: 12px 28px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    border-radius: 3px;
+    transition: background 0.2s;
+  }
+  .btn-primary:hover { background: #1e3329; }
+  .btn-ghost {
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 400;
+    text-decoration: none;
+    border-bottom: 1px solid var(--text);
+    padding-bottom: 1px;
+    letter-spacing: 0.02em;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .btn-ghost:hover { color: var(--muted); border-color: var(--muted); }
+
+  .hero-right {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    transition: border-color 0.2s;
+  }
+  .stat-card:hover { border-color: var(--accent-mid); }
+  .stat-number {
+    font-family: 'DM Serif Display', serif;
+    font-size: 36px;
+    color: var(--accent);
+    line-height: 1;
+    min-width: 80px;
+  }
+  .stat-desc { font-size: 13px; color: var(--muted); line-height: 1.5; }
+  .stat-desc strong { color: var(--text); font-weight: 500; display: block; margin-bottom: 2px; }
+
+  /* ABOUT */
+  #about {
+    border-bottom: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(32px, 4vw, 52px);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin-bottom: 24px;
+  }
+
+  .about-text p {
+    font-size: 16px;
+    font-weight: 300;
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 16px;
+  }
+  .about-text p strong { color: var(--text); font-weight: 500; }
+
+  .cert-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .cert-list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .cert-list li::before {
+    content: '';
+    width: 20px; height: 20px;
+    background: var(--accent-light);
+    border-radius: 3px;
+    flex-shrink: 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='10' height='8' viewBox='0 0 10 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 4L3.5 6.5L9 1' stroke='%232c4a3e' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+  }
+
+  /* SKILLS */
+  #skills {
+    border-bottom: 1px solid var(--border);
+  }
+  .skills-header {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .skill-group {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 24px;
+  }
+  .skill-group-name {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent-mid);
+    margin-bottom: 14px;
+  }
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .tag {
+    background: var(--tag-bg);
+    color: var(--tag-text);
+    font-size: 12px;
+    font-weight: 400;
+    padding: 4px 10px;
+    border-radius: 2px;
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* PROJECTS */
+  #projects { border-bottom: 1px solid var(--border); }
+
+  .projects-header {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 80px;
+    margin-bottom: 48px;
+    align-items: end;
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    transition: border-color 0.2s, transform 0.2s;
+    cursor: default;
+  }
+  .project-card:hover {
+    border-color: var(--accent-mid);
+    transform: translateY(-2px);
+  }
+
+  .project-number {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--accent-mid);
+    letter-spacing: 0.1em;
+  }
+
+  .project-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+    color: var(--text);
+  }
+
+  .project-desc {
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--muted);
+    line-height: 1.7;
+    flex: 1;
+  }
+
+  .project-impact {
+    background: var(--accent-light);
+    border-radius: 4px;
+    padding: 10px 14px;
+    font-size: 12px;
+    color: var(--accent);
+    font-weight: 400;
+    line-height: 1.5;
+  }
+
+  .project-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  /* EXPERIENCE */
+  #experience { border-bottom: 1px solid var(--border); }
+
+  .exp-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .timeline { display: flex; flex-direction: column; gap: 0; }
+
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    gap: 24px;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .timeline-item:last-child { border-bottom: none; }
+  .timeline-item:first-child { padding-top: 0; }
+
+  .timeline-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    padding-top: 4px;
+  }
+
+  .timeline-content h3 {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+
+  .timeline-content .company {
+    font-size: 13px;
+    color: var(--accent-mid);
+    margin-bottom: 10px;
+    font-weight: 400;
+  }
+  .timeline-content p {
+    font-size: 14px;
+    color: var(--muted);
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  /* CONTACT */
+  #contact {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    text-decoration: none;
+    color: var(--text);
+    transition: border-color 0.2s;
+    font-size: 14px;
+  }
+  .contact-link:hover { border-color: var(--accent-mid); }
+  .contact-icon {
+    width: 32px; height: 32px;
+    background: var(--accent-light);
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 15px;
+  }
+  .contact-link-text { font-weight: 300; color: var(--muted); }
+  .contact-link-label { font-weight: 500; font-size: 13px; display: block; color: var(--text); }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 28px clamp(24px, 5vw, 80px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.05em;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    #hero, #about, .skills-header, .projects-header, .exp-grid, #contact {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+    .projects-grid { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+    .skills-grid { grid-template-columns: 1fr; }
+    h1 { font-size: 48px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#">Kavya Sri</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<main>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-left">
+      <p class="hero-eyebrow">Available for roles — 2026</p>
+      <h1>Java<br><em>Developer</em><br>& Engineer</h1>
+      <p class="hero-desc">
+        B.Tech IT student from Visakhapatnam, building full-stack systems with Java, Spring Boot, Python, and ReactJS. CGPA 8.90, graduating 2026.
+      </p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn-primary">Get in touch</a>
+        <a href="#projects" class="btn-ghost">View projects</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="stat-card">
+        <div class="stat-number">500+</div>
+        <div class="stat-desc"><strong>Competitive Programming</strong>CodeChef + LeetCode solutions across Java & DSA challenges</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">8.90</div>
+        <div class="stat-desc"><strong>CGPA, B.Tech IT</strong>Vignan's Institute of Information Technology, graduating 2026</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">3</div>
+        <div class="stat-desc"><strong>Full-Stack Projects</strong>Enterprise Hospital System, E-Commerce with AI, Eye Testing App</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-left">
+      <p class="section-label">About</p>
+      <h2>Who I am</h2>
+    </div>
+    <div class="about-text">
+      <p>
+        I'm <strong>V Kavya Sri</strong>, an Information Technology student and Java developer based in Visakhapatnam. I love building systems that solve real problems — from hospital management platforms handling thousands of patient records to AI-powered recommendation engines with sub-400ms latency.
+      </p>
+      <p>
+        My strength lies in <strong>full-stack development</strong> across Java backends, Python microservices, and web frontends. I'm equally comfortable designing RESTful API architecture as I am tuning ML pipelines with Scikit-Learn.
+      </p>
+      <p style="margin-bottom: 24px;">Certifications earned along the way:</p>
+      <ul class="cert-list">
+        <li>Programming Using Java — Infosys Springboard</li>
+        <li>Python Essentials — Cisco Networking Academy</li>
+        <li>Python Programming — Duke University (Coursera)</li>
+        <li>Introduction to JavaScript — edX</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="skills-header">
+      <div>
+        <p class="section-label">Skills</p>
+        <h2>Technical stack</h2>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-group">
+          <p class="skill-group-name">Languages</p>
+          <div class="skill-tags">
+            <span class="tag">Java</span>
+            <span class="tag">Python</span>
+            <span class="tag">JavaScript</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <p class="skill-group-name">Frameworks</p>
+          <div class="skill-tags">
+            <span class="tag">Spring Boot</span>
+            <span class="tag">Hibernate / JPA</span>
+            <span class="tag">Flask</span>
+            <span class="tag">ReactJS</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <p class="skill-group-name">Databases</p>
+          <div class="skill-tags">
+            <span class="tag">MySQL</span>
+            <span class="tag">PostgreSQL</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <p class="skill-group-name">AI / ML & Tools</p>
+          <div class="skill-tags">
+            <span class="tag">Scikit-Learn</span>
+            <span class="tag">Pandas</span>
+            <span class="tag">NumPy</span>
+            <span class="tag">Git</span>
+            <span class="tag">REST APIs</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="projects-header">
+      <div>
+        <p class="section-label">Projects</p>
+        <h2>Work I'm proud of</h2>
+      </div>
+    </div>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <span class="project-number">01 — Jan 2026–Present</span>
+        <h3 class="project-title">Hospital Management System</h3>
+        <p class="project-desc">
+          Full-stack platform built with Java Spring Boot and RESTful APIs. Manages patient records for thousands of patients with secure role-based access across departments.
+        </p>
+        <div class="project-impact">
+          ↓ 40% reduction in administrative workload
+        </div>
+        <div class="project-stack">
+          <span class="tag">Java</span>
+          <span class="tag">Spring Boot</span>
+          <span class="tag">Hibernate/JPA</span>
+          <span class="tag">MySQL</span>
+          <span class="tag">REST APIs</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <span class="project-number">02 — Jan–Mar 2026</span>
+        <h3 class="project-title">E-Commerce with AI Recommendations</h3>
+        <p class="project-desc">
+          Scalable microservice backend in Spring Boot paired with a real-time AI recommendation engine in Flask and Scikit-Learn. Full-stack from Java backend to Python ML to JS frontend.
+        </p>
+        <div class="project-impact">
+          &lt;400ms latency · Zero reported downtime
+        </div>
+        <div class="project-stack">
+          <span class="tag">Spring Boot</span>
+          <span class="tag">Flask</span>
+          <span class="tag">Scikit-Learn</span>
+          <span class="tag">MySQL</span>
+          <span class="tag">JavaScript</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <span class="project-number">03 — Jan–Apr 2024</span>
+        <h3 class="project-title">Web-Based Visual Acuity Test</h3>
+        <p class="project-desc">
+          Full-stack eye-testing application with automated chart generation and real-time result calculation. Includes session-based authentication and a PHP database for test history.
+        </p>
+        <div class="project-impact">
+          Academic project · Automated eye chart generation
+        </div>
+        <div class="project-stack">
+          <span class="tag">HTML</span>
+          <span class="tag">CSS</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">PHP</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="exp-grid">
+      <div>
+        <p class="section-label">Experience</p>
+        <h2>Where I've worked</h2>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-date">May–Jun<br>2024</div>
+          <div class="timeline-content">
+            <h3>Web Development Intern</h3>
+            <p class="company">Motion Cut · Remote</p>
+            <p>Developed responsive web pages using HTML, CSS, and JavaScript, strengthening front-end skills through real-world project execution.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">Apr–May<br>2024</div>
+          <div class="timeline-content">
+            <h3>Java Intern</h3>
+            <p class="company">Slash Mark · Remote</p>
+            <p>Developed Java-based applications applying OOP concepts and Java libraries. Tested application functionality across multiple use cases.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">2024</div>
+          <div class="timeline-content">
+            <h3>Volunteer — AWS Workshop</h3>
+            <p class="company">Vignan's Institute of IT · Visakhapatnam</p>
+            <p>Assisted in event coordination and cloud computing activities at an AWS Workshop organized by the IT Department.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div>
+      <p class="section-label">Contact</p>
+      <h2>Let's build something together</h2>
+      <p style="font-size:15px; color: var(--muted); font-weight:300; line-height:1.7; margin-top: 16px; max-width: 360px;">
+        I'm seeking Java Developer or Python Developer roles where I can contribute to real-world projects and grow within a mentorship-driven environment.
+      </p>
+    </div>
+    <div class="contact-links">
+      <a href="mailto:velagakavyasri@gmail.com" class="contact-link">
+        <div class="contact-icon">✉</div>
+        <div>
+          <span class="contact-link-label">Email</span>
+          <span class="contact-link-text">velagakavyasri@gmail.com</span>
+        </div>
+      </a>
+      <a href="tel:+919154124888" class="contact-link">
+        <div class="contact-icon">☎</div>
+        <div>
+          <span class="contact-link-label">Phone</span>
+          <span class="contact-link-text">+91 91541 24888</span>
+        </div>
+      </a>
+      <a href="https://linkedin.com/in/kavyasri-velaga" target="_blank" class="contact-link">
+        <div class="contact-icon">in</div>
+        <div>
+          <span class="contact-link-label">LinkedIn</span>
+          <span class="contact-link-text">linkedin.com/in/kavyasri-velaga</span>
+        </div>
+      </a>
+      <a href="#" class="contact-link">
+        <div class="contact-icon">📍</div>
+        <div>
+          <span class="contact-link-label">Location</span>
+          <span class="contact-link-text">Visakhapatnam, Andhra Pradesh</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <span>© 2026 V Kavya Sri</span>
+  <span>Java Developer · Spring Boot · Python</span>
+</footer>
+
+</body>
+</html>
